@@ -1,0 +1,28 @@
+name: 8b
+output_dir: null          # runs/eval/<name> if null
+model: models/WeDLM-8B-Base
+
+decoding:
+  order: contiguous       # contiguous | arbitrary
+  temperature: 0.1
+  max_new_tokens: 1024
+  entropy_threshold: 0.8
+  window_size: 16
+
+num_runs: 4               # runs per set
+seed: 0
+limit: 0                  # only the first n problems of every set if > 0
+
+jobs:
+  - name: base_math
+    adapter: null
+    sets: [math500, gsm8k, olympiad]
+  - name: elpo_math
+    adapter: runs/8b_math_elpo/ckpt_best
+    sets: [math500, gsm8k, olympiad]
+  - name: base_code
+    adapter: null
+    sets: [mbpp, humaneval, lcb]
+  - name: elpo_code
+    adapter: runs/8b_code_elpo/ckpt_best
+    sets: [mbpp, humaneval, lcb]

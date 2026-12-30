@@ -1,0 +1,37 @@
+experiment:
+  name: 8b_math_elpo
+  output_dir: null        # runs/<name> if null
+  seed: 0
+
+model:
+  path: models/WeDLM-8B-Base
+  lora_rank: 128
+  lora_alpha: 64
+  gradient_checkpointing: true
+
+dataset:
+  task: math              # math | code
+
+rollout:
+  prompts_per_gpu: 8
+  group_size: 8           # rollouts per prompt
+  temperature: 0.7
+  max_new_tokens: 1024
+  entropy_threshold: 0.8
+  window_size: 16
+  engine_memory_fraction: 0.42
+
+training:
+  max_steps: 500
+  learning_rate: 5.0e-6
+  weight_decay: 0.1
+  max_grad_norm: 0.2
+  clip_range: 0.2
+  kl_coef: 1.0e-3
+  updates_per_step: 1
+  micro_batch_size: 2     # sequences per forward pass
+
+evaluation:
+  eval_steps: 20
+  # ckpt_best keeps at least this fraction of the tokens per forward before training, 0 = off
+  min_tpf_ratio: 0.95
